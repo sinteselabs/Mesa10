@@ -1,0 +1,694 @@
+{
+  "generatedAt": "2026-07-12T23:01:52.596Z",
+  "collections": [
+    {
+      "name": "users",
+      "type": "auth",
+      "apiRules": {
+        "list": "id = @request.auth.id",
+        "view": "id = @request.auth.id",
+        "create": "",
+        "update": "id = @request.auth.id",
+        "delete": "id = @request.auth.id"
+      },
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "avatar",
+          "type": "file",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX `idx_tokenKey__pb_users_auth_` ON `users` (`tokenKey`)",
+        "CREATE UNIQUE INDEX `idx_email__pb_users_auth_` ON `users` (`email`) WHERE `email` != ''"
+      ]
+    },
+    {
+      "name": "business",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && owner = @request.auth.id",
+        "view": "@request.auth.id != '' && owner = @request.auth.id",
+        "create": "@request.auth.id != '' && owner = @request.auth.id",
+        "update": "@request.auth.id != '' && owner = @request.auth.id",
+        "delete": "@request.auth.id != '' && owner = @request.auth.id"
+      },
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "vertical",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "address",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "brand_voice",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "current_rating",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "review_count",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "last_ingested_at",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created_at",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "owner",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "last_import_file",
+          "type": "file",
+          "required": false,
+          "system": false
+        }
+      ],
+      "indexes": ["CREATE INDEX idx_business_owner ON business (owner)"]
+    },
+    {
+      "name": "review",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "view": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "create": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "update": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "delete": "@request.auth.id != '' && business_id.owner = @request.auth.id"
+      },
+      "fields": [
+        {
+          "name": "business_id",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "business"
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "external_id",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "author_name",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "rating",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "text_embedding",
+          "type": "vector",
+          "required": false,
+          "system": false,
+          "vectorDimensions": 1536,
+          "vectorDistance": "cosine"
+        },
+        {
+          "name": "language",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "reviewed_at",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "existing_reply",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "replied",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created_at",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_review_biz_source_ext ON review (business_id, source, external_id)",
+        "CREATE INDEX idx_review_business ON review (business_id)",
+        "CREATE INDEX idx_review_rating ON review (rating)"
+      ]
+    },
+    {
+      "name": "rating_snapshot",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "view": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "create": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "update": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "delete": "@request.auth.id != '' && business_id.owner = @request.auth.id"
+      },
+      "fields": [
+        {
+          "name": "business_id",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "business"
+        },
+        {
+          "name": "rating",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "review_count",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "captured_at",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_snapshot_business_captured ON rating_snapshot (business_id, captured_at DESC)"
+      ]
+    },
+    {
+      "name": "analysis",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "view": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "create": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "update": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "delete": "@request.auth.id != '' && business_id.owner = @request.auth.id"
+      },
+      "fields": [
+        {
+          "name": "business_id",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "business"
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["pending", "running", "done", "failed"]
+        },
+        {
+          "name": "model",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "summary",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "metrics",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "reviews_analyzed",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "error",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created_at",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "completed_at",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "is_stale",
+          "type": "bool",
+          "required": false,
+          "system": false
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_analysis_business ON analysis (business_id)",
+        "CREATE INDEX idx_analysis_status ON analysis (status)",
+        "CREATE INDEX `idx_analysis_is_stale` ON `analysis` (is_stale)"
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && analysis_id.business_id.owner = @request.auth.id",
+        "view": "@request.auth.id != '' && analysis_id.business_id.owner = @request.auth.id",
+        "create": "@request.auth.id != '' && analysis_id.business_id.owner = @request.auth.id",
+        "update": "@request.auth.id != '' && analysis_id.business_id.owner = @request.auth.id",
+        "delete": "@request.auth.id != '' && analysis_id.business_id.owner = @request.auth.id"
+      },
+      "fields": [
+        {
+          "name": "analysis_id",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "analysis"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "category",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": [
+            "quality",
+            "service",
+            "staff",
+            "wait",
+            "price",
+            "ambiance",
+            "cleanliness",
+            "other"
+          ]
+        },
+        {
+          "name": "sentiment",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["positive", "neutral", "negative"]
+        },
+        {
+          "name": "priority",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "priority_score",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "frequency",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "summary",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "action_points",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "sample_quotes",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "centroid",
+          "type": "vector",
+          "required": false,
+          "system": false,
+          "vectorDimensions": 1536,
+          "vectorDistance": "cosine"
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "avg_rating",
+          "type": "number",
+          "required": false,
+          "system": false
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_theme_analysis ON theme (analysis_id)",
+        "CREATE INDEX idx_theme_category_sentiment ON theme (category, sentiment)"
+      ]
+    },
+    {
+      "name": "theme_review",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && theme_id.analysis_id.business_id.owner = @request.auth.id",
+        "view": "@request.auth.id != '' && theme_id.analysis_id.business_id.owner = @request.auth.id",
+        "create": "@request.auth.id != '' && theme_id.analysis_id.business_id.owner = @request.auth.id",
+        "update": "@request.auth.id != '' && theme_id.analysis_id.business_id.owner = @request.auth.id",
+        "delete": "@request.auth.id != '' && theme_id.analysis_id.business_id.owner = @request.auth.id"
+      },
+      "fields": [
+        {
+          "name": "theme_id",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "theme"
+        },
+        {
+          "name": "review_id",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "review"
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_theme_review_unique ON theme_review (theme_id, review_id)",
+        "CREATE INDEX idx_theme_review_theme ON theme_review (theme_id)",
+        "CREATE INDEX idx_theme_review_review ON theme_review (review_id)"
+      ]
+    },
+    {
+      "name": "reply_draft",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && review_id.business_id.owner = @request.auth.id",
+        "view": "@request.auth.id != '' && review_id.business_id.owner = @request.auth.id",
+        "create": "@request.auth.id != '' && review_id.business_id.owner = @request.auth.id",
+        "update": "@request.auth.id != '' && review_id.business_id.owner = @request.auth.id",
+        "delete": "@request.auth.id != '' && review_id.business_id.owner = @request.auth.id"
+      },
+      "fields": [
+        {
+          "name": "review_id",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "review"
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "tone",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "model",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["draft", "edited", "copied"]
+        },
+        {
+          "name": "published_at",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created_at",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_reply_draft_review ON reply_draft (review_id)",
+        "CREATE INDEX idx_reply_draft_status ON reply_draft (status)"
+      ]
+    },
+    {
+      "name": "business_fact",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "view": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "create": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "update": "@request.auth.id != '' && business_id.owner = @request.auth.id",
+        "delete": "@request.auth.id != '' && business_id.owner = @request.auth.id"
+      },
+      "fields": [
+        {
+          "name": "business_id",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "business"
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "fact_embedding",
+          "type": "vector",
+          "required": false,
+          "system": false,
+          "vectorDimensions": 1536,
+          "vectorDistance": "cosine"
+        },
+        {
+          "name": "active",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_business_fact_business_category ON business_fact (business_id, category)"
+      ]
+    }
+  ]
+}
